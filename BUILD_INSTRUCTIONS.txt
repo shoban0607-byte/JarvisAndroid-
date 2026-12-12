@@ -1,0 +1,22 @@
+JARVIS HUD Android project
+
+This is a full-screen Android WebView wrapper for the JARVIS HUD interface.
+It is a visual prototype; it is not connected to ChatGPT/OpenJarvis AI yet.
+
+BUILD APK LOCALLY:
+1. Open this JarvisAndroid folder in Android Studio.
+2. Install Android SDK Platform 35 when prompted.
+3. Sync Gradle, then choose Build > Build APK(s).
+4. APK: app/build/outputs/apk/debug/app-debug.apk
+
+BUILD APK WITHOUT ANDROID STUDIO (GitHub Actions):
+1. Create a new GitHub repository.
+2. Upload the CONTENTS of this folder (including .github/workflows/build-apk.yml) to the repository root.
+3. Open the repository's Actions tab and run "Build JARVIS APK" (or push to main).
+4. When the workflow completes, open its run, scroll to Artifacts, and download jarvis-hud-debug-apk.
+5. Extract app-debug.apk and install it on your Android phone. Android may ask you to allow installs from your browser/file manager.
+
+NOTES:
+- Microphone permission is requested when the web interface asks for it.
+- Voice recognition depends on Android WebView/device speech services and internet availability.
+- This prototype is not yet connected to an AI backend.

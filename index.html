@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#020914"><title>J.A.R.V.I.S.</title>
+<style>
+:root{--cyan:#42eaff;--blue:#168bff;--dim:#1a6380;--bg:#020914}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#08283e 0,#041321 35%,#020711 75%);color:#c9f8ff;font-family:Arial,sans-serif;overflow-x:hidden}.grid{position:fixed;inset:0;background-image:linear-gradient(#1b9cc411 1px,transparent 1px),linear-gradient(90deg,#1b9cc411 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent);pointer-events:none}.wrap{max-width:900px;margin:auto;padding:24px 18px 36px;position:relative}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2ac9ef55;padding-bottom:14px;letter-spacing:3px;font-size:12px;color:var(--cyan)}.status{font-size:10px;letter-spacing:2px;color:#8fffd2}.title{text-align:center;margin:30px 0 8px;font-size:clamp(25px,6vw,42px);letter-spacing:9px;text-shadow:0 0 18px #22cfff}.sub{text-align:center;color:#65aebd;font-size:10px;letter-spacing:4px}.reactor-area{display:grid;place-items:center;margin:32px auto 25px}.reactor{width:min(66vw,290px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;border:2px solid #38dfff;box-shadow:0 0 15px #1bcfff, inset 0 0 24px #1bcfff66,0 0 65px #0785ff55;animation:pulse 3s infinite}.reactor:before,.reactor:after{content:"";position:absolute;border-radius:50%;inset:12px;border:1px dashed #6defff;animation:spin 18s linear infinite}.reactor:after{inset:30px;border:8px double #138bb8;animation-direction:reverse;animation-duration:12s}.core{width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,#b5ffff 15%,#2bdcff 42%,#0875c9 70%,#03233d 100%);box-shadow:0 0 25px #5ceaff,0 0 65px #13aaff;z-index:1}.ring{position:absolute;inset:-13px;border-radius:50%;border:1px solid #187ca5;clip-path:polygon(0 0,100% 0,100% 22%,0 22%,0 78%,100% 78%,100% 100%,0 100%);transform:rotate(28deg)}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:0 0 28px #1bcfff,inset 0 0 38px #1bcfff88,0 0 95px #0785ff88}}.readout{max-width:620px;margin:0 auto;border:1px solid #1c9cba66;background:#031321bb;padding:15px;text-align:center;min-height:74px;color:#a8eefa;font-size:13px;line-height:1.5}.label{color:#45dfff;letter-spacing:2px;font-size:10px;margin-bottom:7px}.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0}.btn{background:#05233a;border:1px solid #27c8ed;color:#bffaff;padding:13px 20px;border-radius:3px;letter-spacing:2px;font-size:11px;box-shadow:0 0 14px #008cff33;cursor:pointer}.btn:active{background:#0a4564}.btn.primary{background:#087ca5;color:white;box-shadow:0 0 25px #00bfff66}.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}.panel{border:1px solid #1d819b66;background:#041522aa;padding:13px;text-align:center}.panel b{display:block;color:#4be6ff;font-size:10px;letter-spacing:2px;margin-bottom:8px}.panel span{font-size:11px;color:#86b9c8}.foot{text-align:center;color:#397a8c;font-size:9px;letter-spacing:2px;margin-top:28px}@media(max-width:500px){.panels{grid-template-columns:1fr 1fr}.top{font-size:10px}}
+</style></head><body><div class="grid"></div><main class="wrap"><header class="top"><span>STARK INDUSTRIES // AI</span><span class="status">● SYSTEM ONLINE</span></header><h1 class="title">J.A.R.V.I.S.</h1><div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div><section class="reactor-area"><div class="reactor"><div class="ring"></div><div class="core"></div></div></section><section class="readout"><div class="label">SYSTEM MESSAGE</div><div id="message">At your service, Boss. Tap the microphone and speak.</div></section><div class="controls"><button class="btn primary" id="mic">🎙 TAP TO TALK</button><button class="btn" id="speak">🔊 REPEAT</button><button class="btn" id="stop">■ STOP</button></div><section class="panels"><div class="panel"><b>VOICE MODULE</b><span id="voice">STANDBY</span></div><div class="panel"><b>LOCAL TIME</b><span id="clock">--:--:--</span></div><div class="panel"><b>INTERFACE</b><span>HUD ACTIVE</span></div></section><div class="foot">PERSONAL HUD CONCEPT // VOICE RECOGNITION REQUIRES BROWSER SUPPORT</div></main>
+<script>
+let currentLang = "ta-IN";
+const message = document.getElementById("message");
+const voice = document.getElementById("voice");
+
+function say(text) {
+  message.textContent = text;
+  if (window.Android) {
+    Android.speak(text, currentLang);
+  }
+}
+
+document.getElementById("mic").onclick = function() {
+  currentLang = confirm("OK = Tamil | Cancel = English") ? "ta-IN" : "en-IN";
+  voice.textContent = "LISTENING";
+  message.textContent = "Listening... Please speak.";
+  if (window.Android) {
+    Android.startListening(currentLang);
+  } else {
+    say("Android voice system unavailable");
+  }
+};
+
+window.onNativeSpeechResult = function(text) {
+  voice.textContent = "STANDBY";
+  if (text && text.length > 0) {
+    say("You said: " + text);
+  } else {
+    message.textContent = "Voice not recognized. Try again.";
+  }
+};
+
+document.getElementById("speak").onclick = function() {
+  say("Hello Boss. I am Jarvis.");
+};
+
+document.getElementById("stop").onclick = function() {
+  voice.textContent = "STANDBY";
+  message.textContent = "System Standby";
+};
+</script></body></html>
